@@ -1,0 +1,18 @@
+{
+    "name": "laveroadmin/tiptap",
+    "title": {"en": "TipTap Editor", "ru": "Редактор TipTap"},
+    "description": {"en": "Modern headless TipTap WYSIWYG editor field for LaveroAdmin.", "ru": "Современный WYSIWYG-редактор TipTap для форм LaveroAdmin."},
+    "category": "content",
+    "icon": "icon-edit",
+    "version": "1.0.0",
+    "author": {"name": "Aleksandr Kireev", "email": "hello@bespredel.name", "url": "https://bespredel.name"},
+    "github": "https://github.com/LaveroAdmin/tiptap",
+    "setup": {
+        "commands": [{"cmd": "php artisan admin:import tiptap", "desc": {"en": "Register TipTap form field", "ru": "Регистрация поля TipTap"}}],
+        "config": {"file": "config/admin.php", "code": "'tiptap' => [\n    'enable' => true,\n],"},
+        "requirements": {"en": ["PHP >= 8.1"], "ru": ["PHP >= 8.1"]},
+        "notes": {"en": ["Use in your form: $form->tiptap('content');"], "ru": ["Используйте в форме: $form->tiptap('content');"]}
+    },
+    "key": "tiptap",
+    "compatibility": {"php": ">=8.1", "laravel": "^10.0 || ^11.0 || ^12.0 || ^13.0", "admin": "^1.0", "extensions": ["pdo"]}
+}
