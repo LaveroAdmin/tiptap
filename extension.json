@@ -4,7 +4,7 @@
     "description": {"en": "Modern headless TipTap WYSIWYG editor field for LaveroAdmin.", "ru": "Современный WYSIWYG-редактор TipTap для форм LaveroAdmin."},
     "category": "content",
     "icon": "icon-edit",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": {"name": "Aleksandr Kireev", "email": "hello@bespredel.name", "url": "https://bespredel.name"},
     "github": "https://github.com/LaveroAdmin/tiptap",
     "setup": {
