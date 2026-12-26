@@ -17,7 +17,8 @@ class Editor extends Textarea
     public function render()
     {
         $height = (int) ($this->options['height'] ?? 320);
-        $mediaUrl = admin_url('media') . '?select=true&close=true&fn=window.parent.' . $this->id . '_selectFile';
+        $safeJsId = preg_replace('/[^a-zA-Z0-9_]/', '_', (string) $this->id) ?: 'tiptap';
+        $mediaUrl = admin_url('media') . '?select=true&close=true&fn=window.parent.' . $safeJsId . '_selectFile';
 
         $this->script = <<<JS
 (function() {
@@ -27,6 +28,8 @@ class Editor extends Textarea
     var toolbar = document.getElementById('{$this->id}_toolbar');
     var statsEl = document.getElementById('{$this->id}_stats');
     if (!textarea || !editorBox || !toolbar) return;
+    if (editorBox.dataset.tiptapInitialized === '1') return;
+    editorBox.dataset.tiptapInitialized = '1';
 
     var isSourceMode = false;
     editorBox.style.minHeight = '{$height}px';
@@ -182,7 +185,7 @@ class Editor extends Textarea
         });
     }
 
-    window.{$this->id}_selectFile = function(url, name) {
+    window.{$safeJsId}_selectFile = function(url, name) {
         var modalEl = document.getElementById('{$this->id}_media_modal');
         if (modalEl && window.bootstrap && bootstrap.Modal) {
             var inst = bootstrap.Modal.getInstance(modalEl);
