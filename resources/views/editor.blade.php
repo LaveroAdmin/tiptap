@@ -1,14 +1,14 @@
 <style>
     .tiptap-wrapper {
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        background: #ffffff;
+        border: 1px solid var(--la-border-strong, #cbd5e1);
+        border-radius: var(--la-radius-md, 8px);
+        background: var(--la-surface, #ffffff);
         overflow: hidden;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .tiptap-wrapper:focus-within {
-        border-color: #84cc16;
-        box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.15);
+        border-color: var(--la-primary-active, #84cc16);
+        box-shadow: 0 0 0 3px var(--la-focus-ring, rgba(132, 204, 22, 0.15));
     }
     .tiptap-toolbar {
         display: flex;
@@ -16,8 +16,8 @@
         align-items: center;
         gap: 6px;
         padding: 8px 10px;
-        background: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
+        background: var(--la-surface-subtle, #f8fafc);
+        border-bottom: 1px solid var(--la-border, #e2e8f0);
     }
     .tiptap-toolbar .tiptap-btn {
         min-width: 34px;
@@ -28,36 +28,37 @@
         justify-content: center;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
+        color: var(--la-text-secondary, #334155);
+        background: var(--la-surface, #ffffff);
+        border: 1px solid var(--la-border-strong, #cbd5e1);
+        border-radius: var(--la-radius-sm, 6px);
         cursor: pointer;
         transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
     .tiptap-toolbar .tiptap-btn:hover {
-        background: #f1f5f9;
-        border-color: #94a3b8;
-        color: #0f172a;
+        background: var(--la-surface-hover, #f1f5f9);
+        border-color: var(--la-text-muted, #94a3b8);
+        color: var(--la-text-strong, #0f172a);
     }
     .tiptap-toolbar .tiptap-btn.active {
-        background: #0f172a;
-        border-color: #0f172a;
-        color: #bef264;
+        background: var(--la-ink-inverse, #0f172a);
+        border-color: var(--la-ink-inverse, #0f172a);
+        color: var(--la-primary, #bef264);
     }
     .tiptap-toolbar .tiptap-select {
         height: 32px;
         padding: 0 24px 0 8px;
         font-size: 13px;
-        border-radius: 6px;
-        border-color: #cbd5e1;
-        color: #334155;
+        border-radius: var(--la-radius-sm, 6px);
+        border-color: var(--la-border-strong, #cbd5e1);
+        background-color: var(--la-surface, #ffffff);
+        color: var(--la-text-secondary, #334155);
         width: auto;
     }
     .tiptap-toolbar .tiptap-sep {
         width: 1px;
         height: 22px;
-        background: #cbd5e1;
+        background: var(--la-border-strong, #cbd5e1);
         margin: 0 2px;
     }
     .tiptap-content {
@@ -66,26 +67,28 @@
         overflow-y: auto;
         font-size: 14px;
         line-height: 1.65;
-        color: #0f172a;
+        color: var(--la-text, #0f172a);
+        background: var(--la-surface, #ffffff);
     }
     .tiptap-content blockquote {
-        border-left: 3px solid #84cc16;
+        border-left: 3px solid var(--la-primary-active, #84cc16);
         padding-left: 12px;
         margin: 0.75rem 0;
-        color: #475569;
+        color: var(--la-text-muted, #475569);
     }
     .tiptap-content pre {
-        background: #0f172a;
-        color: #e2e8f0;
+        background: var(--la-console-bg, #0f172a);
+        color: var(--la-console-text, #e2e8f0);
+        border: 1px solid var(--la-console-border, #1e293b);
         padding: 10px 12px;
-        border-radius: 6px;
+        border-radius: var(--la-radius-sm, 6px);
         font-size: 13px;
         overflow-x: auto;
     }
     .tiptap-content img {
         max-width: 100%;
         height: auto;
-        border-radius: 6px;
+        border-radius: var(--la-radius-sm, 6px);
     }
     .tiptap-content table {
         width: 100%;
@@ -93,18 +96,18 @@
         margin: 0.75rem 0;
     }
     .tiptap-content table td, .tiptap-content table th {
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--la-border-strong, #cbd5e1);
         padding: 6px 10px;
     }
     .tiptap-source {
         width: 100%;
         border: 0;
         padding: 14px 16px;
-        font-family: Consolas, Monaco, monospace;
+        font-family: var(--la-font-mono, Consolas, Monaco, monospace);
         font-size: 13px;
         line-height: 1.5;
-        background: #0f172a;
-        color: #e2e8f0;
+        background: var(--la-console-bg, #0f172a);
+        color: var(--la-console-text, #e2e8f0);
         resize: vertical;
         outline: none;
     }
@@ -113,10 +116,10 @@
         justify-content: space-between;
         align-items: center;
         padding: 5px 12px;
-        background: #f8fafc;
-        border-top: 1px solid #e2e8f0;
+        background: var(--la-surface-subtle, #f8fafc);
+        border-top: 1px solid var(--la-border, #e2e8f0);
         font-size: 12px;
-        color: #64748b;
+        color: var(--la-text-muted, #64748b);
     }
 </style>
 
