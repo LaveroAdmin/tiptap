@@ -22,6 +22,21 @@ Use the `tiptap` field in your `Model-Form`:
 $form->tiptap('content', __('Content'));
 ```
 
+## Features
+
+- **WYSIWYG Toolbar:** Headings, lists, alignment, inline code, links, tables, HTML source view, and Media Manager integration
+- **Full Localization:** English and Russian (`en` / `ru`)
+
+## Publishing
+
+Publish extension resources safely for customization:
+
+```bash
+php artisan admin:publish tiptap
+php artisan vendor:publish --tag=lavero-admin-tiptap-views
+php artisan vendor:publish --tag=lavero-admin-tiptap-lang
+```
+
 ## License
 
 The MIT License (MIT). See [LICENSE](LICENSE).

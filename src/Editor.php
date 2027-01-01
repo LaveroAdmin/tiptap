@@ -19,6 +19,18 @@ class Editor extends Textarea
         $height = (int) ($this->options['height'] ?? 320);
         $safeJsId = preg_replace('/[^a-zA-Z0-9_]/', '_', (string) $this->id) ?: 'tiptap';
         $mediaUrl = admin_url('media') . '?select=true&close=true&fn=window.parent.' . $safeJsId . '_selectFile';
+        $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+        $i18nWords = json_encode(trans('lavero-admin-tiptap::tiptap.words'), $jsonFlags);
+        $i18nChars = json_encode(trans('lavero-admin-tiptap::tiptap.chars'), $jsonFlags);
+        $i18nUrlPrompt = json_encode(trans('lavero-admin-tiptap::tiptap.url_prompt'), $jsonFlags);
+        $i18nMediaTitle = json_encode(trans('lavero-admin-tiptap::tiptap.media_manager'), $jsonFlags);
+        $i18nClose = json_encode(trans('lavero-admin-tiptap::tiptap.close'), $jsonFlags);
+        $i18nTableHtml = json_encode(
+            '<table><thead><tr><th>' . e(trans('lavero-admin-tiptap::tiptap.table_header', ['num' => 1])) . '</th><th>' . e(trans('lavero-admin-tiptap::tiptap.table_header', ['num' => 2])) . '</th><th>' . e(trans('lavero-admin-tiptap::tiptap.table_header', ['num' => 3])) . '</th></tr></thead>'
+            . '<tbody><tr><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 1])) . '</td><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 2])) . '</td><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 3])) . '</td></tr>'
+            . '<tr><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 4])) . '</td><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 5])) . '</td><td>' . e(trans('lavero-admin-tiptap::tiptap.table_cell', ['num' => 6])) . '</td></tr></tbody></table><p></p>',
+            $jsonFlags
+        );
 
         $this->script = <<<JS
 (function() {
@@ -31,6 +43,13 @@ class Editor extends Textarea
     if (editorBox.dataset.tiptapInitialized === '1') return;
     editorBox.dataset.tiptapInitialized = '1';
 
+    var i18nWords = {$i18nWords};
+    var i18nChars = {$i18nChars};
+    var i18nUrlPrompt = {$i18nUrlPrompt};
+    var i18nMediaTitle = {$i18nMediaTitle};
+    var i18nClose = {$i18nClose};
+    var i18nTableHtml = {$i18nTableHtml};
+
     var isSourceMode = false;
     editorBox.style.minHeight = '{$height}px';
     if (sourceBox) sourceBox.style.minHeight = '{$height}px';
@@ -40,7 +59,7 @@ class Editor extends Textarea
         if (!statsEl) return;
         var text = (editorBox.innerText || '').trim();
         var words = text ? text.split(/\s+/).length : 0;
-        statsEl.textContent = words + ' words · ' + text.length + ' chars';
+        statsEl.textContent = words + ' ' + i18nWords + ' · ' + text.length + ' ' + i18nChars;
     }
 
     function sync() {
@@ -77,7 +96,7 @@ class Editor extends Textarea
             var cmd = this.dataset.cmd;
             var val = this.dataset.val || null;
             if (cmd === 'createLink') {
-                val = prompt('URL:', 'https://');
+                val = prompt(i18nUrlPrompt, 'https://');
                 if (!val) return;
             }
             document.execCommand(cmd, false, val);
@@ -125,9 +144,7 @@ class Editor extends Textarea
         tableBtn.addEventListener('click', function(e) {
             e.preventDefault();
             if (isSourceMode) return;
-            var html = '<table><thead><tr><th>Header 1</th><th>Header 2</th><th>Header 3</th></tr></thead>' +
-                '<tbody><tr><td>Cell 1</td><td>Cell 2</td><td>Cell 3</td></tr>' +
-                '<tr><td>Cell 4</td><td>Cell 5</td><td>Cell 6</td></tr></tbody></table><p></p>';
+            var html = i18nTableHtml;
             editorBox.focus();
             document.execCommand('insertHTML', false, html);
             sync();
@@ -169,8 +186,8 @@ class Editor extends Textarea
                     '<div class="modal-dialog modal-xl modal-dialog-centered">' +
                         '<div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius:14px;">' +
                             '<div class="modal-header py-2 px-3 border-0" style="background:#0f172a;color:#fff;border-bottom:2px solid #bef264 !important;">' +
-                                '<h6 class="modal-title mb-0"><i class="icon-image me-2" style="color:#bef264;"></i>Media Manager</h6>' +
-                                '<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>' +
+                                '<h6 class="modal-title mb-0"><i class="icon-image me-2" style="color:#bef264;"></i>' + i18nMediaTitle + '</h6>' +
+                                '<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="' + i18nClose + '"></button>' +
                             '</div>' +
                             '<div class="modal-body p-0" style="height:75vh;">' +
                                 '<iframe src="{$mediaUrl}" style="width:100%;height:100%;border:0;display:block;"></iframe>' +
